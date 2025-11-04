@@ -2,7 +2,23 @@
 
 {
   # https://devenv.sh/basics/
-  env.GREET = "devenv";
+  env.QT_QPA_PLATFORM = "wayland";
+  env.PYTHONPATH = "src";
+  env.LD_LIBRARY_PATH = lib.join ":" (builtins.map (x: "${x}/lib") [
+    pkgs.libGL
+    pkgs.libxkbcommon
+    pkgs.fontconfig.lib
+    pkgs.xorg.libX11
+    pkgs.libglibutil
+    pkgs.glib.out
+    pkgs.libz.out
+    pkgs.freetype.out
+    pkgs.zstd.out
+    pkgs.dbus.lib
+    # pkgs.egl-wayland.out
+    pkgs.wayland.out
+  ]);
+    # "${pkgs.libGL}/lib:${pkgs.libxkbcommon}/lib:${pkgs.fontconfig.lib}/lib:${pkgs.xorg.libX11}/lib";
 
   # https://devenv.sh/packages/
   packages = [ pkgs.git ];
@@ -14,6 +30,11 @@
       enable = true;
       # sync = true;
     };
+    # package = pkgs.python313.withPackages (ps: [
+    #   ps.pyQt6
+    # ]);
+    libraries = [
+    ];
   };
 
   # https://devenv.sh/processes/
